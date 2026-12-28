@@ -4605,6 +4605,14 @@ for (const logo of logos) {
 - Avoid: Return qualified IDs for ambiguous names and suggest only visible skills.
 - Locked by: `tests/unit/og_engine/test_engine_passes.py::test_duplicate_skill_names_round_trip`.
 
+### BB-1461: Text inside a table was missing from a Google document
+
+- Symptom: `google_read_doc` returned a document without its tables, and didn't say so.
+- Root cause: `read_doc` read only elements of the kind `paragraph`, and a table is an element of its own.
+- Fix: `_document_text` also reads tables and the table of contents, in reading order.
+- Avoid: When you read a format with several kinds of element, handle each kind or say what was left out.
+- Locked by: `tests/unit/integrations/google/test_docs_read_tables.py`.
+
 <!--
 When you fix a bug: add BB-N here with a one-line Avoid rule, link the locking test, and (if the constraint is subtle) drop a comment next to the code itself.
 The agent pays far more attention to a comment beside the function than to a doc three directories away.
