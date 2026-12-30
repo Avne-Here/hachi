@@ -198,7 +198,7 @@ If nothing locks the bug yet, write "none yet" and note that a regression test s
 - Root cause: the backend reports `pending_restart` (registered, not connected this session), but `adaptMcpServer.statusMap` and `mcpMeta` had no entry for it and fell back to `starting`.
 - Avoid: keep the frontend status vocabulary in sync with the backend.
   `pending_restart` and `stopped` map to a distinct `pending` ("needs restart") state, not the `starting` fallback.
-- Locked by: `frontend/src/lib/data/domains/integrations.test.ts` (the `adaptMcpServer` real-mapping tests, BB-16).
+- Locked by: `frontend/src/features/integrations/adapters.test.ts` (the `adaptMcpServer` real-mapping tests, BB-16).
 
 ### BB-17: MCP servers table columns misaligned with their headers
 
@@ -214,7 +214,7 @@ If nothing locks the bug yet, write "none yet" and note that a regression test s
 - Root cause: the backend (correctly) refuses raw secret-looking env/header values and wants them stored via `/runtime/secrets` then referenced as `secret:<name>`, but the dialog had no support for that two-step flow.
 - Avoid: when a backend requires store-then-reference for secrets, drive it transparently: detect secret-looking env/header keys, `POST /runtime/secrets` first, then send `secret:<name>` in the register payload.
   The raw value never reaches `settings.toml`.
-- Locked by: `frontend/src/lib/data/domains/integrations.test.ts` (the `extractMcpSecrets` transparent secret handling tests).
+- Locked by: `frontend/src/features/integrations/mcpData.test.ts` (the `extractMcpSecrets` transparent secret handling tests).
 
 ### BB-19: Re-registering an MCP server clobbered its persisted `enabled` flag
 
