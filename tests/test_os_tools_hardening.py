@@ -507,11 +507,9 @@ def test_notifier_prewarm_skipped_when_runner_injected() -> None:
     )
 
 
-
 def test_plain_move_allowed_in_guided_tier_without_allow_delete(tmp_path: Path) -> None:
     """Plain non-overwriting move within allowed writable folders needs no delete permission."""
     gate, allowed_dir, _blocked_dir = _make_gate(tmp_path)
-
 
     src = allowed_dir / "source.txt"
     src.write_text("payload", encoding="utf-8")
@@ -533,7 +531,6 @@ def test_plain_move_allowed_in_guided_tier_without_allow_delete(tmp_path: Path) 
 def test_move_overwrite_still_denied_without_allow_delete(tmp_path: Path) -> None:
     """Overwriting an existing destination still requires delete permission."""
     gate, allowed_dir, _blocked_dir = _make_gate(tmp_path)
-
 
     src = allowed_dir / "source.txt"
     src.write_text("new", encoding="utf-8")

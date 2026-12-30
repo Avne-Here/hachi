@@ -173,7 +173,6 @@ def _check_copy_or_move(
     return denied or _check_all(gate, srcs, "list")
 
 
-
 def _check_removals(gate: PathGate, args: list[str], effective_cwd: Path) -> str | None:
     """Check entries that will leave their folder.
 
@@ -206,7 +205,6 @@ def _check_transfers(
     except NativeCommandError:
         return None  # Nothing will be copied or moved, and the command's result will say why.
     return _check_all(gate, [transfer.destination for transfer in transfers], "write")
-
 
 
 def _extract_git_dir_flag(tok: str) -> tuple[str | None, bool]:
