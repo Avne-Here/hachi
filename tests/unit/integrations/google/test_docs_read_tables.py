@@ -1,4 +1,4 @@
-"""BB-1461: google_read_doc returns the text inside tables."""
+"""BB-1504: google_read_doc returns the text inside tables."""
 
 from __future__ import annotations
 
